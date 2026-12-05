@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.3 — 2026-12-05
+
+### New
+- **Button layout: Switch or PlayStation.** A new option in the launcher's Gamepads section. PlayStation shows the game's own PlayStation icons everywhere: Cross, Circle, Square, Triangle, L1/R1/L2/R2, L3/R3, OPTIONS and the touchpad, in every menu, dialog and button hint.
+- **Battle HUD and boss prompts in PlayStation icons too.** The battle gauge (ZL, ZR, A, X, L, R, Y, B) and the boss-fight button prompts only exist with Switch letters in the game, so the builder redraws them from the game's PlayStation icons, keeping their glowing, dark and plain looks.
+- **Icons match the buttons.** A PlayStation pad's buttons work by position, like the icons: Circle (right) confirms and Cross goes back.
+- **The touchpad press works** as the game's touchpad button (the Switch's −). Share / Create still works too.
+
+### Notes
+- The builder makes the PlayStation layout from your own game files during the build. No game art is included in the builder.
+- The PlayStation layout adds about 3 GB to the app: a patched copy of the game's archives that hold the icons. Your game files are not changed.
+- The first time you open a newly built app, macOS checks it for a minute or two before the launcher appears.
+
 ## v1.2 — 2026-12-05
 
 ### New

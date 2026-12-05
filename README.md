@@ -4,7 +4,7 @@ A one-file Mac app that builds **Naruto x Boruto: Ultimate Ninja Storm Connectio
 
 The builder is attached to the [latest release](../../releases/latest) as `STORM-Connections-Builder.zip`. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
-**Highlights (v1.2):** a **Requirements** screen in the builder that checks everything the build needs and installs what is missing, no .NET needed, keys picked in the builder, and a 1280×720 option. From v1.1: render resolution up to 5K, native 60 FPS at the game's normal speed, and a Graphics section in the launcher.
+**Highlights (v1.3):** a **Button layout** option in the launcher, Switch or PlayStation. PlayStation shows the game's own PlayStation icons in every menu and prompt, and on the battle HUD and boss-fight prompts. From v1.2: a **Requirements** screen that installs what the build needs, no .NET needed, and keys picked in the builder. From v1.1: render resolution up to 5K and native 60 FPS at the game's normal speed.
 
 > You must supply your own legally dumped game files and your own console keys. None are included.
 ![Builder](https://github.com/mahmoudizzat18-IS/IZZATscripts-Connections-Builder/blob/main/Builder.png?raw=true)
@@ -19,7 +19,7 @@ The builder is attached to the [latest release](../../releases/latest) as `STORM
 | Xcode | Full Xcode (not only the Command Line Tools), with the **Metal Toolchain** component installed |
 | Homebrew tools | `zstd` and `glslang` |
 | Python | **Python 3.12 or newer** (`brew install python@3.12`, or `brew install uv`). The builder makes its own environment with the modules it needs the first time it runs |
-| Disk space | About **20 GB** free for the build cache, plus room for the finished app |
+| Disk space | About **20 GB** free for the build cache, plus room for the finished app (about 21 GB with the PlayStation layout) |
 | Keys | Your own `prod.keys` (the builder asks for it and copies it to `~/.switch/prod.keys`) |
 | Game files (EU) | Base game `01005A20190A6000` (NSP, XCI, NSZ or XCZ) |
 | | Update **1.7.0** (`v655360`), recommended |
@@ -71,6 +71,7 @@ Open the game from Applications. The launcher opens first. Pick your options, th
 | Render resolution | How many pixels the game draws: 1280×720, 1600×900 (Switch), 1080p, 1440p, **4K** (default) or 5K |
 | Texture filtering | Sharper ground and walls at angles: Game's own, 4×, 8×, **16×** |
 | Texture sharpness | Finer texture detail at a distance: Normal, **Sharper**, Sharpest |
+| Button layout | The button icons the game shows: **Switch**, or PlayStation (✕ ◯ □ △, L1/R1, OPTIONS, touchpad) in menus, prompts, the battle HUD and boss fights. A PlayStation pad works by position: Circle confirms |
 
 
 On first launch the builder copies its tools to `~/Library/Application Support/IZZATscripts Connections Builder/`. Builds run from there, because macOS doesn't allow writing inside a signed app.

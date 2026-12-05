@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.2 — 2026-12-05
+
+### New
+- **Requirements screen in the builder.** Press **Requirements** to see what the build needs, each with ✓ or ✗: Apple silicon Mac, Xcode, Metal toolchain, Homebrew, zstd, glslang, Python 3.12, the build's Python modules and your keys.
+- **Install missing.** Opens Terminal and installs what is missing, asking before each step: Xcode (from the App Store), its license and first launch, the Metal toolchain, Homebrew, zstd, glslang, Python 3.12 and the build's Python environment.
+- **Keys are picked in the builder.** If `~/.switch/prod.keys` is missing, **Install** asks for your `prod.keys` and copies it there.
+- **Install checks the requirements first** and offers the installer when something is missing, instead of failing partway.
+- **1280×720 render resolution** in the launcher, the fastest choice.
+
+### Changed
+- **No .NET needed.** The shader translator is a native program; the .NET SDK is no longer a requirement.
+- **Built with the current Mac host**, the same game app as the 29 November Prebuilt, with the newer host fixes.
+- **The launcher background** is the Storm Connections box art.
+
 ## v1.1 — 2026-11-30
 
 ### New

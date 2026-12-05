@@ -4,7 +4,7 @@ A one-file Mac app that builds **Naruto x Boruto: Ultimate Ninja Storm Connectio
 
 The builder is attached to the [latest release](../../releases/latest) as `STORM-Connections-Builder.zip`. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
-**Highlights (v1.1):** render resolution up to 5K, native 60 FPS at the game's normal speed, a Graphics section in the launcher, and the main menu and battle HUD fixed.
+**Highlights (v1.2):** a **Requirements** screen in the builder that checks everything the build needs and installs what is missing, no .NET needed, keys picked in the builder, and a 1280×720 option. From v1.1: render resolution up to 5K, native 60 FPS at the game's normal speed, and a Graphics section in the launcher.
 
 > You must supply your own legally dumped game files and your own console keys. None are included.
 ![Builder](https://github.com/mahmoudizzat18-IS/IZZATscripts-Connections-Builder/blob/main/Builder.png?raw=true)
@@ -17,27 +17,30 @@ The builder is attached to the [latest release](../../releases/latest) as `STORM
 | Mac | Apple silicon (M1 or later) |
 | macOS | A recent macOS with Metal 3 |
 | Xcode | Full Xcode (not only the Command Line Tools), with the **Metal Toolchain** component installed |
-| .NET | **.NET 10 SDK** (used by the shader translator) |
+| Homebrew tools | `zstd` and `glslang` |
 | Python | **Python 3.12 or newer** (`brew install python@3.12`, or `brew install uv`). The builder makes its own environment with the modules it needs the first time it runs |
 | Disk space | About **20 GB** free for the build cache, plus room for the finished app |
-| Keys | Your own `prod.keys`, placed at `~/.switch/prod.keys` |
+| Keys | Your own `prod.keys` (the builder asks for it and copies it to `~/.switch/prod.keys`) |
 | Game files (EU) | Base game `01005A20190A6000` (NSP, XCI, NSZ or XCZ) |
 | | Update **1.7.0** (`v655360`), recommended |
 | | Any DLC NSPs, optional |
 
 ### Installing the tools
 
+The easy way: open the builder and press **Requirements**. It lists what is missing, and **Install missing** installs it in a Terminal window that asks before each step.
+
+By hand:
+
 1. Install **Xcode** from the App Store and open it once to accept the license.
 2. Install the Metal Toolchain:
    ```bash
    xcodebuild -downloadComponent MetalToolchain
    ```
-3. Install the **.NET 10 SDK** from https://dotnet.microsoft.com/download (or `brew install --cask dotnet-sdk`). A newer .NET SDK works too.
-4. Install **Python 3.12** or newer:
+3. Install the Homebrew tools and **Python 3.12** or newer:
    ```bash
-   brew install python@3.12
+   brew install zstd glslang python@3.12
    ```
-5. Put your keys in place:
+4. Put your keys in place (or let the builder ask for them):
    ```bash
    mkdir -p ~/.switch && cp /path/to/prod.keys ~/.switch/prod.keys
    ```
@@ -47,12 +50,13 @@ The builder is attached to the [latest release](../../releases/latest) as `STORM
 1. Download `STORM-Connections-Builder.zip` from the release and unzip it.
 2. Move **STORM Connections Builder.app** anywhere, for example to `/Applications`.
 3. The first time, right-click the app and choose **Open** (it is signed only on your Mac, not by Apple).
-4. Click **Browse** and select:
+4. Press **Requirements** and install anything missing.
+5. Click **Browse** (or drop the files or their folder on the box) and select:
    - the EU base game,
    - the EU 1.7.0 update,
    - any DLC you want.
-5. Click **Install**. The build runs and shows its progress. The first build takes a while and uses about 20 GB of cache in `~/Library/Application Support/Storm Connections Builder/work`.
-6. When it finishes, the game is in `/Applications/Naruto x Boruto Ultimate Ninja Storm Connections .app`. If a copy was already there, it is kept as a backup beside it. Your saves and launcher settings are kept.
+6. Click **Install**. The first time it asks for your `prod.keys`. The build runs and shows its progress. The first build takes a while and uses about 20 GB of cache in `~/Library/Application Support/Storm Connections Builder/work`.
+7. When it finishes, the game is in `/Applications/Naruto x Boruto Ultimate Ninja Storm Connections .app`. If a copy was already there, it is kept as a backup beside it. Your saves and launcher settings are kept.
 
 ## The launcher
 
@@ -64,7 +68,7 @@ Open the game from Applications. The launcher opens first. Pick your options, th
 | Upscaler | MetalFX scales the game's picture up to your display sharply |
 | FXAA edge smoothing | Smooths edges; can soften fine detail |
 | Frame rate | **60** or 30. The game keeps its normal speed at 60 |
-| Render resolution | How many pixels the game draws: 1600×900 (Switch), 1080p, 1440p, **4K** (default) or 5K |
+| Render resolution | How many pixels the game draws: 1280×720, 1600×900 (Switch), 1080p, 1440p, **4K** (default) or 5K |
 | Texture filtering | Sharper ground and walls at angles: Game's own, 4×, 8×, **16×** |
 | Texture sharpness | Finer texture detail at a distance: Normal, **Sharper**, Sharpest |
 
@@ -83,7 +87,7 @@ On first launch the builder copies its tools to `~/Library/Application Support/I
 | --- | --- |
 | "No prod.keys" | Put your keys at `~/.switch/prod.keys`. |
 | Metal or shader compile errors | Install the Metal Toolchain (see above) and make sure `xcode-select -p` points to Xcode.app. |
-| `dotnet` not found | Install the .NET 10 SDK and open a new Terminal. |
+| Something is missing | Press **Requirements** in the builder, then **Install missing**. |
 | "The build needs Python 3.12 or newer" | Run `brew install python@3.12`, then build again. |
 | The game drops below 60 FPS | Lower **Render resolution** (4K → 1440p) in the launcher. |
 | The app won't open ("damaged" or "unidentified developer") | Right-click the app and choose **Open**, or run `xattr -cr "STORM Connections Builder.app"`. |
